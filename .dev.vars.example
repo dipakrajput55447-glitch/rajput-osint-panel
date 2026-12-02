@@ -1,0 +1,4 @@
+ADMIN_USERNAME=superadmin
+ADMIN_PASSWORD=ChangeThisPassword123!
+SECRET_KEY=change-me-to-a-long-random-string-at-least-40-chars
+MY_PROVIDER_KEY=

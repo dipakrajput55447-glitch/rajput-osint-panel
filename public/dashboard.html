@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<meta name="robots" content="noindex,nofollow">
+<title>RAJPUT OSINT – Super Admin</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo sm">RAJPUT <span>OSINT</span></div>
+  <div class="top-right">
+    <span id="maint-pill" class="pill ok">LIVE</span>
+    <button class="btn ghost sm" data-action="logout">Logout</button>
+  </div>
+</header>
+
+<main>
+  <section id="view-home" class="view active">
+    <h2>Dashboard <small id="admin-name"></small></h2>
+    <div id="stats" class="grid"></div>
+    <div class="card">
+      <h3>Maintenance Mode</h3>
+      <form data-form="maint">
+        <input name="message" maxlength="200" placeholder="Message shown to users (optional)">
+        <div class="row">
+          <button type="button" id="maint-toggle" class="btn" data-action="maint-flip">OFF</button>
+          <button class="btn primary" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="view-users" class="view">
+    <h2>Users</h2>
+    <div class="row">
+      <input id="user-q" placeholder="Search user ID / label" class="grow">
+      <button class="btn primary" data-action="user-new">+ Generate</button>
+    </div>
+    <div id="users" class="list"></div>
+  </section>
+
+  <section id="view-codes" class="view">
+    <h2>Redeem Codes</h2>
+    <form class="card" data-form="codegen">
+      <div class="row">
+        <select name="credit_type"><option value="regular">Regular</option><option value="premium">Premium</option></select>
+        <input name="amount" type="number" min="1" placeholder="Credits each" required>
+        <input name="count" type="number" min="1" max="500" value="1" placeholder="How many" required>
+      </div>
+      <button class="btn primary block" type="submit">Generate Codes</button>
+      <div id="code-result" class="hidden"></div>
+    </form>
+    <div class="row">
+      <select id="code-filter" class="grow">
+        <option value="">All</option><option value="unused">Unused</option>
+        <option value="redeemed">Redeemed</option><option value="revoked">Revoked</option>
+      </select>
+    </div>
+    <div id="codes" class="list"></div>
+  </section>
+
+  <section id="view-apis" class="view">
+    <h2>APIs</h2>
+    <button class="btn primary block" data-action="api-new">+ Add API</button>
+    <p class="fine">Keys live in Render environment variables. The panel stores only the variable name.</p>
+    <div id="apis" class="list"></div>
+  </section>
+
+  <section id="view-news" class="view">
+    <h2>Announcements</h2>
+    <button class="btn primary block" data-action="news-new">+ New Announcement</button>
+    <div id="news" class="list"></div>
+  </section>
+
+  <section id="view-logs" class="view">
+    <h2>Activity Logs</h2>
+    <form class="row" data-form="logsearch">
+      <input name="q" placeholder="Search action / details" class="grow">
+      <button class="btn" type="submit">Search</button>
+    </form>
+    <div id="logs" class="list"></div>
+    <button id="logs-more" class="btn block hidden" data-action="logs-more">Load more</button>
+  </section>
+</main>
+
+<nav class="nav">
+  <button data-view="home" class="active"><i>◈</i>Home</button>
+  <button data-view="users"><i>☻</i>Users</button>
+  <button data-view="codes"><i>✦</i>Codes</button>
+  <button data-view="apis"><i>⚙</i>APIs</button>
+  <button data-view="news"><i>✉</i>News</button>
+  <button data-view="logs"><i>≣</i>Logs</button>
+</nav>
+
+<div id="modal" class="modal hidden">
+  <div class="sheet">
+    <div class="sheet-head"><h3 id="mtitle"></h3><button class="btn ghost sm" data-action="modal-close">✕</button></div>
+    <div id="mbody"></div>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
